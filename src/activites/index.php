@@ -8,6 +8,7 @@ $types_activite = $stmt->fetchAll();
 // Message flash (confirmation après ajout, modification, suppression)
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
+
 ?>
 
 <!DOCTYPE html>
@@ -18,17 +19,14 @@ unset($_SESSION['flash']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Types d'activité | AstroNight</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-
     <div class="dashboard">
-
-        <!-- Sidebar -->
         <aside class="sidebar">
-
             <div class="logo">
-                <span class="logo-icon">✦</span>
+                <span class="logo-icon"><i data-lucide="sparkles"></i></span>
                 <div>
                     <h2>AstroNight</h2>
                     <small>Observatoire</small>
@@ -37,160 +35,142 @@ unset($_SESSION['flash']);
 
             <div class="sidebar-menu">
                 <p class="menu-label">MENU PRINCIPAL</p>
-
                 <nav>
                     <a href="#" class="nav-link">
-                        <span>⌂</span> Dashboard
+                        <i data-lucide="layout-dashboard"></i> Dashboard
                     </a>
-
                     <a href="#" class="nav-link">
-                        <span>◷</span> Séances
+                        <i data-lucide="telescope"></i> Séances
                     </a>
-
                     <a href="#" class="nav-link active">
-                        <span>✧</span> Types d'activité
+                        <i data-lucide="orbit"></i> Types d'activité
                     </a>
-
                     <a href="#" class="nav-link">
-                        <span>◇</span> Tags
+                        <i data-lucide="tags"></i> Tags
                     </a>
-
                     <a href="#" class="nav-link">
-                        <span>▤</span> Réservations
+                        <i data-lucide="calendar-check"></i> Réservations
                     </a>
                 </nav>
             </div>
 
             <div class="sidebar-bottom">
-                <div class="admin-avatar">AD</div>
+                <div class="admin-avatar"><i data-lucide="user-round"></i></div>
                 <div class="admin-info">
                     <strong>Administrateur</strong>
                     <small>Gestionnaire</small>
                 </div>
-                <span class="logout">↗</span>
+                <a href="#" class="logout" title="Déconnexion">
+                    <i data-lucide="log-out"></i>
+                </a>
             </div>
-
         </aside>
 
-
-        <!-- Main content -->
         <main class="main-content">
-
             <header class="topbar">
-                <div>
-                    <span class="breadcrumb">Gestion / Types d'activité</span>
-                </div>
-
+                <span class="breadcrumb">Gestion / Types d'activité</span>
                 <div class="topbar-right">
-                    <span class="notification">♧</span>
                     <span class="status-dot"></span>
                     <span class="online-text">En ligne</span>
                 </div>
             </header>
 
-
             <section class="page-content">
-
                 <div class="page-heading">
                     <div>
                         <span class="eyebrow">ESPACE ADMINISTRATION</span>
                         <h1>Types d'activité</h1>
-                        <p>
-                            Organisez et gérez les différentes activités
-                            proposées par votre observatoire.
-                        </p>
+                        <p>Organisez les catégories d'observation de l'observatoire.</p>
                     </div>
-
                     <a href="create.php" class="primary-btn">
-                        <span>＋</span> Ajouter un type
+                        <i data-lucide="plus"></i> Ajouter un type
                     </a>
                 </div>
 
-
-                <!-- Statistics -->
                 <section class="stats">
-
                     <article class="stat-card">
                         <div class="stat-top">
                             <span>Total des types</span>
-                            <span class="stat-icon purple">✧</span>
+                            <span class="stat-icon purple"><i data-lucide="orbit"></i></span>
                         </div>
-                        <h2>05</h2>
+                        <h2><?= count($types_activite) ?></h2>
                         <small>Types enregistrés</small>
                     </article>
 
                     <article class="stat-card">
                         <div class="stat-top">
-                            <span>Catégories scientifiques</span>
-                            <span class="stat-icon blue">☄</span>
+                            <span>Module</span>
+                            <span class="stat-icon green"><i data-lucide="check-circle-2"></i></span>
                         </div>
-                        <h2>05</h2>
-                        <small>Catégories disponibles</small>
+                        <h2>Actif</h2>
+                        <small>CRUD opérationnel</small>
                     </article>
-
-                    <article class="stat-card">
-                        <div class="stat-top">
-                            <span>Gestion</span>
-                            <span class="stat-icon green">✓</span>
-                        </div>
-                        <h2>Active</h2>
-                        <small>Module opérationnel</small>
-                    </article>
-
                 </section>
 
-
-                <!-- Activities -->
                 <section class="activities-section">
-
                     <div class="section-heading">
                         <div>
                             <h2>Liste des activités</h2>
-                            <p>Consultez et gérez vos catégories.</p>
+                            <p>Lecture, modification et suppression.</p>
                         </div>
-
-                        <span class="total-badge">05 types</span>
+                        <span class="total-badge"><?= count($types_activite) ?> types</span>
                     </div>
 
+                    <?php if ($flash): ?>
+                        <div class="flash-message"><?= htmlspecialchars($flash) ?></div>
+                    <?php endif; ?>
 
                     <div class="activities-list">
-                        <?php if ($flash): ?>
-                            <p class="message"><?= htmlspecialchars($flash) ?></p>
-                        <?php endif; ?>
                         <?php if (empty($types_activite)): ?>
-                            <p>Aucune activite pour le moment.</p>
+                            <div class="empty-state">
+                                <i data-lucide="moon"></i>
+                                <p>Aucune activité pour le moment.</p>
+                            </div>
                         <?php else: ?>
                             <?php foreach ($types_activite as $activite): ?>
                                 <article class="activity-card">
-                                    <div class="activity-symbol purple">✦</div>
-
+                                    <div class="activity-symbol">
+                                        <i data-lucide="sparkles"></i>
+                                    </div>
                                     <div class="activity-details">
                                         <h3><?= htmlspecialchars($activite['nom']) ?></h3>
                                         <p><?= htmlspecialchars($activite['description']) ?></p>
                                     </div>
-
                                     <div class="actions">
-                                        <a href="edit.php?id=<?= (int) $activite['id'] ?>" class="edit-btn">Modifier</a>
-                                        <a href="delete.php" class="delete-btn">Supprimer</a>
+                                        <form action="edit.php" method="POST">
+                                            <button type="submit"
+                                                value=<?= $activite['id'] ?>
+                                                name="id"
+                                                class="edit-btn">
+                                                MODIFIER
+                                            </button>
+                                        </form>
+                                        <form action="delete.php" method="POST" onsubmit="return confirm('Supprimer cette activite ?');">
+                                            <button type="submit"
+                                                value=<?= $activite['id'] ?>
+                                                name="id"
+                                                class="delete-btn">
+                                                SUPPRIMER
+                                            </button>
+                                        </form>
                                     </div>
                                 </article>
                             <?php endforeach; ?>
                         <?php endif; ?>
-
                     </div>
-
                 </section>
 
                 <footer class="footer">
-                    <p>© 2026 AstroNight — Tous droits réservés.</p>
-                    <span>Explorer l'univers, autrement ✦</span>
+                    <p>© 2026 AstroNight</p>
+                    <span>Observatoire astronomique</span>
                 </footer>
-
             </section>
-
         </main>
-
     </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 
 </html>
